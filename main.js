@@ -229,9 +229,20 @@ form.addEventListener('focusout', () => {
   }, 380);
 });
 
-startArt($('#art'), pages, reduced)
+const loader = $('#loader');
+let shown = 0;
+function progress(ratio) {
+  shown = Math.max(shown, Math.round(ratio * 100));
+  loader.firstElementChild.textContent = shown;
+}
+startArt($('#art'), pages, reduced, progress)
   .then((controller) => {
     art = controller;
     measure();
+    progress(1);
   })
-  .catch((err) => console.error('粒子載入失敗', err));
+  .catch((err) => console.error('粒子載入失敗', err))
+  .finally(() => {
+    loader.classList.add('done');
+    setTimeout(() => loader.remove(), 700);
+  });

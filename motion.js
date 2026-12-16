@@ -7,10 +7,38 @@ const ease = (n) => n * n * (3 - 2 * n);
 const range = (a, b, x) => ease(clamp((x - a) / (b - a)));
 const mix = (a, b, t) => a + (b - a) * t;
 
-async function prepare() {
+// 模型下載佔進度的前 80%；之後粒子取樣在背景執行、沒有確切進度，以時間緩慢逼近 99%。
+const MODEL_BYTES = 998472;
+async function download(response, report) {
+  if (!response.body) return response.arrayBuffer();
+  const reader = response.body.getReader();
+  const chunks = [];
+  let received = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    received += value.length;
+    report(Math.min(1, received / MODEL_BYTES) * 0.8);
+  }
+  const bytes = new Uint8Array(received);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return bytes.buffer;
+}
+
+async function prepare(report = () => {}) {
   const response = await fetch(new URL('./assets/capy.bin', import.meta.url));
   if (!response.ok) throw new Error('無法載入水豚模型');
-  const buffer = await response.arrayBuffer();
+  const buffer = await download(response, report);
+  const began = performance.now();
+  const creep = setInterval(
+    () => report(0.8 + 0.19 * (1 - Math.exp(-(performance.now() - began) / 1200))),
+    100,
+  );
   try {
     return await new Promise((resolve, reject) => {
       const worker = new Worker(new URL('./prepare.js', import.meta.url), { type: 'module' });
@@ -23,6 +51,8 @@ async function prepare() {
     });
   } catch {
     return (await import('./shapes.js')).makeShapes(buffer);
+  } finally {
+    clearInterval(creep);
   }
 }
 
@@ -270,8 +300,8 @@ function fallback(canvas, shapes) {
   };
 }
 
-export async function startArt(canvas, pages, reduced) {
-  const shapes = await prepare();
+export async function startArt(canvas, pages, reduced, report) {
+  const shapes = await prepare(report);
   const wind = new Flow(),
     halo = document.querySelector('.halo');
   let renderer,

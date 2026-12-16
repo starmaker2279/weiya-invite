@@ -282,3 +282,13 @@ body[data-scene="3"] .sky {
   mask-image:linear-gradient(var(--fade-direction),#000 calc(var(--safe-edge) - 62px),transparent var(--safe-edge));
 }
 .editing body[data-scene="3"] .stage :is(#art,.sky) { visibility:hidden; }
+
+/* 粒子備妥前，在信封將出現的位置顯示讀取百分比。 */
+#loader {
+  position:fixed; left:50%; top:calc(var(--screen,100vh)*.4); transform:translate(-50%,-50%); margin:0;
+  color:var(--gold); font-weight:300; letter-spacing:.08em; font-variant-numeric:tabular-nums;
+  pointer-events:none; transition:opacity .6s ease;
+}
+#loader b { font-weight:300; font-size:34px; }
+#loader span { font-size:15px; margin-left:4px; }
+#loader.done { opacity:0; }
