@@ -1,5 +1,5 @@
 // 留白即為預覽。確認接收位置後才設定，每次送出為一筆 JSON。
-const RSVP_ENDPOINT = '';
+const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzbT79aIVXsQ9rEmmdtQbYK-Cz7LH9i6LytAX8szN-6cWTP6_j94f8cxloyDp_eFzX0/exec';
 const START = '2027-01-27T12:00:00+08:00';
 const END = '2027-01-27T14:00:00+08:00'; // 暫定
 const GUEST = (new URLSearchParams(location.search).get('to') || '').trim().slice(0, 20);
@@ -227,7 +227,8 @@ form.addEventListener('submit', async (e) => {
     if (RSVP_ENDPOINT) {
       const res = await fetch(RSVP_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        // Apps Script 不處理預檢請求，用 text/plain 才能直接送達
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error();
