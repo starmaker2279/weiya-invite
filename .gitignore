@@ -1,0 +1,9 @@
+# 只上傳網站本身，其餘（參考圖、製作記錄、備份）都不進儲存庫
+/*
+!/.gitignore
+!/index.html
+!/style.css
+!/*.js
+!/assets/
+.DS_Store
+!/.nojekyll
