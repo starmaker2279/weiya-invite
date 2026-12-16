@@ -1,7 +1,5 @@
 // 留白即為預覽。確認接收位置後才設定，每次送出為一筆 JSON。
 const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzbT79aIVXsQ9rEmmdtQbYK-Cz7LH9i6LytAX8szN-6cWTP6_j94f8cxloyDp_eFzX0/exec';
-const START = '2027-01-27T12:00:00+08:00';
-const END = '2027-01-27T14:00:00+08:00'; // 暫定
 const GUEST = (new URLSearchParams(location.search).get('to') || '').trim().slice(0, 20);
 const STORE = 'starmaker-rsvp-2027' + (GUEST ? '-' + GUEST : '');
 
@@ -127,54 +125,6 @@ addEventListener('keydown', (e) => {
     e.preventDefault();
     if (!e.repeat) go(active + dir);
   }
-});
-
-// 長中文地址按 UTF-8 位元組摺行，以免匯入行事曆時地址被截斷。
-const utc = (date) =>
-  new Date(date)
-    .toISOString()
-    .replace(/[-:]/g, '')
-    .replace(/\.\d+Z/, 'Z');
-function fold(line) {
-  let result = '',
-    bytes = 0;
-  const encoder = new TextEncoder();
-  for (const c of line) {
-    const n = encoder.encode(c).length;
-    if (bytes + n > 75) {
-      result += '\r\n ';
-      bytes = 1;
-    }
-    result += c;
-    bytes += n;
-  }
-  return result;
-}
-$('#ics').addEventListener('click', () => {
-  const event = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Star Maker//Banquet//ZH-TW',
-    'CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT',
-    'UID:weiya-20270127@starmaker.tw',
-    'DTSTAMP:' + utc(Date.now()),
-    'DTSTART:' + utc(START),
-    'DTEND:' + utc(END),
-    'SUMMARY:炙讓數位行銷・歲末尾牙宴',
-    'LOCATION:柒號洋樓（台北漢普頓酒店 2 樓）104 臺北市中山區復華里建國北路二段 7 號',
-    'URL:https://www.hcpt.com.tw/dining/mansion7',
-    'END:VEVENT',
-    'END:VCALENDAR',
-    '',
-  ]
-    .map(fold)
-    .join('\r\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([event], { type: 'text/calendar;charset=utf-8' }));
-  a.download = '炙讓尾牙.ics';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 });
 
 const form = $('#response'),
