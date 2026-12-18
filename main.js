@@ -142,7 +142,7 @@ if (RSVP_ENDPOINT) document.querySelectorAll('.preview').forEach((p) => (p.hidde
 function saved(data, focus) {
   const yes = data.attend === '出席';
   $('#receipt h3').textContent = data.name + (yes ? '，尾牙見！' : '，謝謝您的回覆。');
-  $('#receipt p').textContent = yes ? '1 月 27 日（三）中午 12 點，柒號洋樓。' : '期待下次有機會再相聚。';
+  $('#receipt p').textContent = yes ? '1 月 27 日（三）中午 12 點，地點另行通知。' : '期待下次有機會再相聚。';
   form.hidden = true;
   receipt.hidden = false;
   if (focus) receipt.focus({ preventScroll: true });
