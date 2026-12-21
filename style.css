@@ -322,3 +322,5 @@ body[data-scene="3"] .sky {
 #guide p span { display:inline-block; }
 /* 場地名稱較長：放不下時整段換行，不拆字。 */
 .where p { flex-wrap:wrap; row-gap:4px; white-space:nowrap; }
+.plan .mark .note { font-size:38px; fill:#e9d8c4; }
+#guide-close { border-radius:50%; } #guide-close:focus-visible { outline:1px solid #ffd9a766; outline-offset:-4px; }
