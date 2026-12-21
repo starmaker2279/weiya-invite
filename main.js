@@ -59,24 +59,24 @@ measure();
 const guide = $('#guide');
 // 手扶梯側視：梯級沿著「平、斜、平」的軌道往左上走，
 // 每一階的高度取自軌道，所以接近上下平台時階差會自己縮小到零。
-const STEP = 22;
+const STEP = 38;
 const track = (x) => {
   const t = Math.max(0, Math.min(1, (x - 706) / 144));
   return 420 + 72 * t * t * (3 - 2 * t);
 };
 function escalator(phase) {
   let d = '';
-  for (let x = 660 - phase * STEP; x < 900; x += STEP)
+  for (let x = 650 - phase * STEP; x < 900; x += STEP)
     d += `${d ? 'L' : 'M'}${x.toFixed(1)} ${track(x).toFixed(1)}H${(x + STEP).toFixed(1)}`;
   $('#stairs').setAttribute('d', d);
 }
 let rail = '';
-for (let x = 660; x <= 900; x += 8) rail += `${rail ? 'L' : 'M'}${x} ${(track(x + 6) - 34).toFixed(1)}`;
+for (let x = 660; x <= 900; x += 8) rail += `${rail ? 'L' : 'M'}${x} ${(track(x + 10) - 46).toFixed(1)}`;
 $('#rail').setAttribute('d', rail);
 escalator(0);
 let riding;
 function ride(now) {
-  escalator((now / 650) % 1);
+  escalator((now / 1000) % 1);
   riding = guide.open && !reduced.matches ? requestAnimationFrame(ride) : 0;
 }
 guide.addEventListener('close', () => cancelAnimationFrame(riding));
