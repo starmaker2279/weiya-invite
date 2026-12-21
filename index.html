@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0c0806">
   <meta name="referrer" content="no-referrer">
   <title>炙讓數位行銷｜尾牙邀請函</title>
-  <meta name="description" content="炙讓數位行銷誠摯邀您參加歲末尾牙宴。2027 年 1 月 27 日（三）中午 12 點。">
+  <meta name="description" content="炙讓數位行銷誠摯邀您參加歲末尾牙宴。2027 年 1 月 27 日（三）中午 12 點，富錦樹台菜香檳（台北 101）。">
   <meta property="og:title" content="一封來自炙讓的尾牙邀請">
-  <meta property="og:description" content="1 月 27 日（三）中午 12 點">
+  <meta property="og:description" content="1 月 27 日（三）中午 12 點，富錦樹台菜香檳・台北 101 購物中心 5 樓">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/capy.bin" as="fetch" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -17,6 +17,9 @@
 <body>
   <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="steps" viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="send" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3.2-7.8L3 10Zm7.8 3.2L21 3"/></symbol>
     <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
   </svg>
@@ -60,7 +63,12 @@
         <h2 id="details">歲末尾牙宴</h2>
         <div class="when"><time datetime="2027-01-27T12:00:00+08:00">2027.01.27<span>（三）</span></time><span>中午 12:00</span></div>
         <div class="where">
-          <p>地點另行通知</p>
+          <p>富錦樹台菜香檳<span>台北 101 購物中心 5 樓</span></p>
+          <address>110 臺北市信義區市府路 45 號</address>
+        </div>
+        <div class="actions">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=富錦樹台菜香檳+台北101" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#pin"/></svg>地圖</a>
+          <button type="button" id="guide-open"><svg class="icon"><use href="#steps"/></svg>樓層指引</button>
         </div>
       </div>
       <a class="next reply" href="#rsvp">出席回覆<svg class="icon"><use href="#arrow"/></svg></a>
@@ -102,5 +110,40 @@
       <a class="prompt" href="#letter"><span class="ring"><svg class="icon"><use href="#arrow"/></svg></span>回到信封</a>
     </section>
   </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <button type="button" id="guide-close" aria-label="關閉"><svg class="icon"><use href="#close"/></svg></button>
+    <h3 id="guide-title">樓層指引</h3>
+    <p><span>搭 <b>3 號電梯</b>，</span><span>或<b>都會廣場旁的手扶梯</b>上樓。</span></p>
+    <svg class="plan" viewBox="0 -50 1370 1360" role="img" aria-label="台北 101 購物中心平面示意圖，標出 3 號電梯與都會廣場旁手扶梯的位置">
+      <path class="wall" d="M55 22H1235V732H1320V1283H767V1198H55Z"/>
+      <path class="shop" d="M478 262Q548 196 622 176V330H496Z"/>
+      <path class="shop" d="M660 170Q770 162 862 190V330H660Z"/>
+      <path class="shop" d="M268 440Q200 520 210 588H372V462Z"/>
+      <path class="shop" d="M200 634H372V800L236 828Q196 730 200 634Z"/>
+      <rect class="core" x="870" y="838" width="270" height="240"/>
+      <ellipse class="hall" cx="332" cy="296" rx="142" ry="140"/>
+      <circle class="hall" cx="1003" cy="254" r="122"/>
+      <circle class="hall" cx="287" cy="968" r="122"/>
+      <g class="lift"><rect x="1002" y="689" width="48" height="48" rx="7"/><rect x="730" y="921" width="48" height="48" rx="7"/><rect x="70" y="899" width="48" height="48" rx="7"/></g>
+      <g class="name">
+        <text x="332" y="310">中環</text>
+        <text x="1003" y="268">松智東</text>
+        <text x="287" y="982">信義南</text>
+        <text x="1005" y="972">Tower</text>
+        <text x="1026" y="727" class="no">1</text><text x="754" y="959" class="no">2</text><text x="94" y="937" class="no">4</text>
+        <text x="470" y="690" class="square">都會廣場</text>
+      </g>
+      <g class="mark">
+        <circle cx="925" cy="60" r="62"/>
+        <rect x="899" y="34" width="52" height="52" rx="8"/>
+        <text x="925" y="75" class="no">3</text>
+        <text x="835" y="76" class="left">3 號電梯</text>
+        <circle cx="778" cy="456" r="112"/>
+        <g transform="rotate(30 778 456)"><path d="M700 438H856M700 474H856"/></g>
+        <text x="778" y="634">手扶梯</text>
+      </g>
+    </svg>
+    <small>示意圖，實際動線以現場標示為準。</small>
+  </dialog>
 </body>
 </html>

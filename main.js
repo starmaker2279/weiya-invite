@@ -55,6 +55,11 @@ new ResizeObserver(measure).observe($('main'));
 measure();
 // 捲動吸附通常要滑過半屏。補上短滑手勢，讓單手也能翻頁；
 // 捏合縮放、鍵盤輸入、比視窗高的內容和已經翻頁的長滑都交回瀏覽器。
+// 樓層指引開啟時，翻頁手勢與鍵盤都交還給對話框。
+const guide = $('#guide');
+$('#guide-open').addEventListener('click', () => guide.showModal());
+$('#guide-close').addEventListener('click', () => guide.close());
+guide.addEventListener('click', (e) => e.target === guide && guide.close());
 let swipe;
 addEventListener(
   'touchstart',
@@ -62,6 +67,7 @@ addEventListener(
     swipe = null;
     if (
       e.touches.length !== 1 ||
+      guide.open ||
       document.documentElement.classList.contains('editing') ||
       window.visualViewport?.scale > 1 ||
       Math.abs(position - active) > 0.06 ||
@@ -112,6 +118,7 @@ open.addEventListener('lostpointercapture', () => {
 });
 addEventListener('keydown', (e) => {
   if (
+    guide.open ||
     e.defaultPrevented ||
     e.ctrlKey ||
     e.altKey ||
@@ -142,7 +149,7 @@ if (RSVP_ENDPOINT) document.querySelectorAll('.preview').forEach((p) => (p.hidde
 function saved(data, focus) {
   const yes = data.attend === '出席';
   $('#receipt h3').textContent = data.name + (yes ? '，尾牙見！' : '，謝謝您的回覆。');
-  $('#receipt p').textContent = yes ? '1 月 27 日（三）中午 12 點，地點另行通知。' : '期待下次有機會再相聚。';
+  $('#receipt p').textContent = yes ? '1 月 27 日（三）中午 12 點，富錦樹台菜香檳（台北 101）。' : '期待下次有機會再相聚。';
   form.hidden = true;
   receipt.hidden = false;
   if (focus) receipt.focus({ preventScroll: true });

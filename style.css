@@ -292,3 +292,33 @@ body[data-scene="3"] .sky {
 #loader b { font-weight:300; font-size:34px; }
 #loader span { font-size:15px; margin-left:4px; }
 #loader.done { opacity:0; }
+
+/* 樓層指引：依商場平面圖重畫的示意，只強調要走的電梯與手扶梯。 */
+#guide {
+  width:min(92vw,520px); max-height:92dvh; padding:26px 24px 20px; margin:auto; overflow:auto;
+  color:var(--paper); background:#140e0a; border:1px solid #ffd9a744; border-radius:18px; text-align:center;
+}
+#guide::backdrop { background:#060403cc; backdrop-filter:blur(3px); }
+#guide h3 { font-size:20px; font-weight:400; letter-spacing:.18em; margin:0 0 10px; }
+#guide p { font-size:15px; color:#f0e1d1; letter-spacing:.05em; margin:0 0 14px; line-height:1.7; text-wrap:balance; }
+#guide b { font-weight:400; color:var(--gold); }
+#guide small { display:block; margin-top:10px; font-size:12px; color:var(--muted); letter-spacing:.05em; }
+#guide-close { position:absolute; top:12px; right:12px; width:40px; height:40px; display:grid; place-items:center; color:var(--muted); }
+.plan { display:block; width:100%; height:auto; }
+.plan .wall { fill:#1d1510; stroke:#ffd9a755; stroke-width:5; }
+.plan .shop { fill:#ffd9a714; }
+.plan .core { fill:none; stroke:#ffd9a73d; stroke-width:3; }
+.plan .hall { fill:#ffd9a70d; stroke:#ffd9a766; stroke-width:3; }
+.plan .lift rect { fill:none; stroke:#ffd9a74d; stroke-width:3; }
+.plan text { fill:#cbb9a5; font-size:46px; text-anchor:middle; letter-spacing:.06em; }
+.plan .name .no { font-size:34px; }
+.plan .name .square { font-size:52px; fill:#e9d8c4; }
+.plan .mark circle { fill:#ff963f1f; stroke:var(--orange); stroke-width:5; }
+.plan .mark rect { fill:var(--orange); }
+.plan .mark path { fill:none; stroke:var(--orange); stroke-width:12; stroke-linecap:round; }
+.plan .mark text { fill:var(--gold); font-size:54px; }
+.plan .mark .no { fill:#140e0a; font-size:38px; }
+.plan .mark .left { text-anchor:end; }
+#guide p span { display:inline-block; }
+/* 場地名稱較長：放不下時整段換行，不拆字。 */
+.where p { flex-wrap:wrap; row-gap:4px; white-space:nowrap; }
