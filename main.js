@@ -70,9 +70,6 @@ function escalator(phase) {
     d += `${d ? 'L' : 'M'}${x.toFixed(1)} ${track(x).toFixed(1)}H${(x + STEP).toFixed(1)}`;
   $('#stairs').setAttribute('d', d);
 }
-let rail = '';
-for (let x = 660; x <= 900; x += 8) rail += `${rail ? 'L' : 'M'}${x} ${(track(x + 10) - 46).toFixed(1)}`;
-$('#rail').setAttribute('d', rail);
 escalator(0);
 let riding;
 function ride(now) {

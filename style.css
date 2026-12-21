@@ -324,6 +324,5 @@ body[data-scene="3"] .sky {
 .where p { flex-wrap:wrap; row-gap:4px; white-space:nowrap; }
 .plan .mark .note { font-size:38px; fill:#e9d8c4; }
 #guide-close { border-radius:50%; } #guide-close:focus-visible { outline:1px solid #ffd9a766; outline-offset:-4px; }
-/* 手扶梯：梯級與扶手的形狀由 main.js 逐格計算。 */
+/* 手扶梯：梯級的形狀由 main.js 逐格計算。 */
 .plan .mark .stairs { stroke-width:8; stroke-linejoin:round; }
-.plan .mark .rail { stroke-width:4; opacity:.45; }
