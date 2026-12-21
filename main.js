@@ -57,7 +57,33 @@ measure();
 // 捏合縮放、鍵盤輸入、比視窗高的內容和已經翻頁的長滑都交回瀏覽器。
 // 樓層指引開啟時，翻頁手勢與鍵盤都交還給對話框。
 const guide = $('#guide');
-$('#guide-open').addEventListener('click', () => guide.showModal());
+// 手扶梯側視：梯級沿著「平、斜、平」的軌道往左上走，
+// 每一階的高度取自軌道，所以接近上下平台時階差會自己縮小到零。
+const STEP = 22;
+const track = (x) => {
+  const t = Math.max(0, Math.min(1, (x - 706) / 144));
+  return 420 + 72 * t * t * (3 - 2 * t);
+};
+function escalator(phase) {
+  let d = '';
+  for (let x = 660 - phase * STEP; x < 900; x += STEP)
+    d += `${d ? 'L' : 'M'}${x.toFixed(1)} ${track(x).toFixed(1)}H${(x + STEP).toFixed(1)}`;
+  $('#stairs').setAttribute('d', d);
+}
+let rail = '';
+for (let x = 660; x <= 900; x += 8) rail += `${rail ? 'L' : 'M'}${x} ${(track(x + 6) - 34).toFixed(1)}`;
+$('#rail').setAttribute('d', rail);
+escalator(0);
+let riding;
+function ride(now) {
+  escalator((now / 650) % 1);
+  riding = guide.open && !reduced.matches ? requestAnimationFrame(ride) : 0;
+}
+guide.addEventListener('close', () => cancelAnimationFrame(riding));
+$('#guide-open').addEventListener('click', () => {
+  guide.showModal();
+  if (!reduced.matches) riding = requestAnimationFrame(ride);
+});
 $('#guide-close').addEventListener('click', () => guide.close());
 guide.addEventListener('click', (e) => e.target === guide && guide.close());
 let swipe;
