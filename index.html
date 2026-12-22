@@ -20,8 +20,6 @@
     <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
     <symbol id="steps" viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="send" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3.2-7.8L3 10Zm7.8 3.2L21 3"/></symbol>
-    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
   </svg>
   <div class="stage" aria-hidden="true">
     <div class="halo"></div>
@@ -37,7 +35,6 @@
     <a href="#letter" aria-label="信封" aria-current="step"></a>
     <a href="#gratitude" aria-label="致謝"></a>
     <a href="#event" aria-label="尾牙資訊"></a>
-    <a href="#rsvp" aria-label="出席回覆"></a>
     <a href="#finale" aria-label="炙讓數位行銷"></a>
   </nav>
   <main>
@@ -69,38 +66,6 @@
         <div class="actions">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=富錦樹台菜香檳+台北101" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#pin"/></svg>地圖</a>
           <button type="button" id="guide-open"><svg class="icon"><use href="#steps"/></svg>樓層指引</button>
-        </div>
-      </div>
-      <a class="next reply" href="#rsvp">出席回覆<svg class="icon"><use href="#arrow"/></svg></a>
-    </section>
-    <section id="rsvp" aria-labelledby="reply-title">
-      <h2 id="reply-title"><span>出席回覆</span></h2>
-      <div class="copy">
-        <form id="response" novalidate>
-          <label class="field">
-            <span>姓名</span>
-            <input name="name" type="text" maxlength="40" autocomplete="name" placeholder="請輸入姓名" required>
-          </label>
-          <fieldset>
-            <legend>是否出席</legend>
-            <div class="choices">
-              <label><input type="radio" name="attend" value="出席" checked><span>出席</span></label>
-              <label><input type="radio" name="attend" value="不克出席"><span>不克出席</span></label>
-            </div>
-          </fieldset>
-          <label class="field">
-            <span>備註</span>
-            <input name="note" type="text" maxlength="200" placeholder="素食、食物過敏或其他需求（選填）">
-          </label>
-          <p class="error" role="alert" hidden></p>
-          <button class="primary" type="submit">送出回覆<svg class="icon"><use href="#send"/></svg></button>
-          <p class="preview">預覽模式，回覆僅儲存在此瀏覽器。</p>
-        </form>
-        <div id="receipt" hidden tabindex="-1" role="status">
-          <h3></h3>
-          <p></p>
-          <p class="preview">這份回覆僅存在此瀏覽器，尚未送達炙讓。</p>
-          <button type="button" id="edit">修改回覆</button>
         </div>
       </div>
       <a class="next" href="#finale" aria-label="往下看結尾"><svg class="icon"><use href="#arrow"/></svg></a>

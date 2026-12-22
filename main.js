@@ -1,7 +1,4 @@
-// 留白即為預覽。確認接收位置後才設定，每次送出為一筆 JSON。
-const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzbT79aIVXsQ9rEmmdtQbYK-Cz7LH9i6LytAX8szN-6cWTP6_j94f8cxloyDp_eFzX0/exec';
 const GUEST = (new URLSearchParams(location.search).get('to') || '').trim().slice(0, 20);
-const STORE = 'starmaker-rsvp-2027' + (GUEST ? '-' + GUEST : '');
 
 import { startArt } from './motion.js';
 const $ = (selector) => document.querySelector(selector);
@@ -91,7 +88,6 @@ addEventListener(
     if (
       e.touches.length !== 1 ||
       guide.open ||
-      document.documentElement.classList.contains('editing') ||
       window.visualViewport?.scale > 1 ||
       Math.abs(position - active) > 0.06 ||
       pages[active].offsetHeight > height + 2
@@ -157,107 +153,10 @@ addEventListener('keydown', (e) => {
   }
 });
 
-const form = $('#response'),
-  fields = form.elements,
-  name = fields.namedItem('name');
-const receipt = $('#receipt'),
-  button = $('.primary'),
-  error = $('.error');
 if (GUEST) {
   $('.guest').textContent = GUEST + '，您好';
   $('.guest').hidden = false;
-  name.value = GUEST;
 }
-if (RSVP_ENDPOINT) document.querySelectorAll('.preview').forEach((p) => (p.hidden = true));
-function saved(data, focus) {
-  const yes = data.attend === '出席';
-  $('#receipt h3').textContent = data.name + (yes ? '，尾牙見！' : '，謝謝您的回覆。');
-  $('#receipt p').textContent = yes ? '1 月 27 日（三）中午 12 點，富錦樹台菜香檳（台北 101）。' : '期待下次有機會再相聚。';
-  form.hidden = true;
-  receipt.hidden = false;
-  if (focus) receipt.focus({ preventScroll: true });
-}
-function warn(text) {
-  error.textContent = text;
-  error.hidden = false;
-}
-name.addEventListener('input', () => {
-  error.hidden = true;
-  name.removeAttribute('aria-invalid');
-});
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (button.disabled) return;
-  error.hidden = true;
-  const data = {
-    name: name.value.trim(),
-    attend: fields.attend.value,
-    note: fields.note.value.trim(),
-    invited_as: GUEST,
-    submitted_at: new Date().toISOString(),
-  };
-  if (!data.name) {
-    warn('請填寫姓名。');
-    name.setAttribute('aria-invalid', 'true');
-    name.focus();
-    return;
-  }
-  button.disabled = true;
-  try {
-    if (RSVP_ENDPOINT) {
-      const res = await fetch(RSVP_ENDPOINT, {
-        method: 'POST',
-        // Apps Script 不處理預檢請求，用 text/plain 才能直接送達
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error();
-    } else {
-      localStorage.setItem(STORE, JSON.stringify(data));
-    }
-    saved(data, true);
-  } catch {
-    warn(RSVP_ENDPOINT ? '回覆未送達，請稍後再試。' : '無法儲存回覆，請確認瀏覽器允許網站儲存資料。');
-  } finally {
-    button.disabled = false;
-  }
-});
-$('#edit').addEventListener('click', () => {
-  receipt.hidden = true;
-  form.hidden = false;
-  name.focus({ preventScroll: true });
-});
-try {
-  const data = JSON.parse(localStorage.getItem(STORE));
-  if (!RSVP_ENDPOINT && data?.name && (data.invited_as || '') === GUEST) {
-    name.value = data.name;
-    fields.attend.value = data.attend;
-    fields.note.value = data.note || '';
-    saved(data, false);
-  }
-} catch {
-  /* 無儲存權限仍可填寫，送出時會提示。 */
-}
-
-// 鍵盤升起期間固定版面高度，讓瀏覽器能把游標捲入可見範圍。
-let unlock;
-form.addEventListener('focusin', (e) => {
-  if (!e.target.matches('input[type=text]') || !(narrow.matches || matchMedia('(pointer:coarse)').matches))
-    return;
-  clearTimeout(unlock);
-  const root = document.documentElement;
-  root.style.setProperty('--screen', $('#letter').offsetHeight + 'px');
-  root.classList.add('editing');
-});
-form.addEventListener('focusout', () => {
-  if (!document.documentElement.classList.contains('editing')) return;
-  unlock = setTimeout(() => {
-    const root = document.documentElement;
-    root.style.removeProperty('--screen');
-    root.classList.remove('editing');
-    measure();
-  }, 380);
-});
 
 const loader = $('#loader');
 let shown = 0;

@@ -321,18 +321,9 @@ export async function startArt(canvas, pages, reduced, report) {
   configure();
   const sky = skyLayer(canvas, staticOnly);
   const guard = new Float32Array(4);
-  const reply = pages[3].querySelector('.copy');
-  const stage = canvas.parentElement;
-  function protectFields() {
-    const stacked = mobile || (height <= 550 && width > height);
-    const edge = (stacked ? reply.offsetTop : reply.offsetLeft) - 6;
-    guard[0] = stacked ? 0 : 1;
-    guard[1] = stacked ? 1 : 0;
-    guard[2] = edge;
-    stage.style.setProperty('--safe-edge', edge + 'px');
-    stage.style.setProperty('--fade-direction', stacked ? 'to bottom' : 'to right');
-  }
-  new ResizeObserver(protectFields).observe(reply);
+  // 出席回覆頁已移除；粒子圖案仍沿用原本的編號（3 為 RSVP 字樣，不再使用），
+  // 所以用這張表把頁次換成圖案編號。
+  const SHAPE = [0, 1, 2, 4];
   let layouts,
     mobile,
     frame = 0,
@@ -379,8 +370,6 @@ export async function startArt(canvas, pages, reduced, report) {
       : short
         ? size(0.45 * w, 0.5 * h)
         : size(0.48 * w, 0.62 * h, 640);
-    protectFields();
-    const heading = document.querySelector('#reply-title');
     layouts = [
       [w * 0.5, h * (small ? 0.39 : short ? 0.38 : 0.42), cover / 500, 1],
       small
@@ -389,7 +378,7 @@ export async function startArt(canvas, pages, reduced, report) {
       small
         ? [w * 0.5, h * (narrow ? 0.253 : 0.263), size((0.704 * w) / 420, (0.316 * h) / 410, 0.95), 1]
         : [left, h * 0.5, size((0.37 * w) / 420, (0.56 * h) / 410, 1.46), 1],
-      [heading.offsetLeft, heading.offsetTop, heading.offsetWidth / 490, 1],
+      [w * 0.5, h * 0.5, 1, 1],
       small
         ? [w * 0.5, h * 0.43, size((0.6 * w) / 400, (0.39 * h) / 200, 0.965), 1]
         : [w * 0.5, h * 0.44, size((0.32 * w) / 400, (0.24 * h) / 200, 1.2), 1],
@@ -409,7 +398,7 @@ export async function startArt(canvas, pages, reduced, report) {
   }
   function move(y) {
     visible = y;
-    const dest = Math.round(y);
+    const dest = SHAPE[Math.round(y)] ?? 4;
     if (first || target !== dest) {
       const instant = first || still();
       const active = progress > 0 && progress < 1;
@@ -440,16 +429,14 @@ export async function startArt(canvas, pages, reduced, report) {
   const arrows = pages.map((page) => page.querySelector('.next'));
   function content() {
     copies.forEach((node, i) => {
-      const travel = mobile || i === 0 || i === 4;
+      const travel = mobile || i === 0 || i === pages.length - 1;
       const inView = 1 - range(0.012, travel ? 0.138 : 0.37, Math.abs(visible - i));
       const late = travel || i === 1 || source === 0;
-      const arrival = i === target ? range(late ? 0.676 : 0.47, 0.898, progress) : 0;
+      const arrival = SHAPE[i] === target ? range(late ? 0.676 : 0.47, 0.898, progress) : 0;
       const value = Math.min(inView, arrival).toFixed(3);
       if (node.style.opacity !== value) node.style.opacity = value;
       if (arrows[i] && arrows[i].style.opacity !== value) arrows[i].style.opacity = value;
     });
-    // 光點在表單文字出現前讓出空間，避免轉場中途先切掉半個圖案。
-    guard[3] = target === 3 ? range(guard[1] ? 0.55 : 0.32, guard[1] ? 0.676 : 0.47, progress) : 0;
   }
   function render(now) {
     frame = 0;
