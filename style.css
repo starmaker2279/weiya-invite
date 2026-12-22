@@ -322,3 +322,9 @@ form { display:grid; gap:clamp(14px,2.45vh,28px); text-align:left; }
 #guide-close { border-radius:50%; } #guide-close:focus-visible { outline:1px solid #ffd9a766; outline-offset:-4px; }
 /* 手扶梯：梯級的形狀由 main.js 逐格計算。 */
 .plan .mark .stairs { stroke-width:8; stroke-linejoin:round; }
+
+/* 地點變更提醒：放在尾牙資訊最前面。 */
+.notice {
+  display:inline-block; margin:0 0 18px; padding:7px 16px; border:1px solid #ff963f88; border-radius:30px;
+  color:var(--gold); background:#ff882014; font-size:clamp(14px,1.15vw,17px); letter-spacing:.1em;
+}
