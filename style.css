@@ -328,3 +328,4 @@ form { display:grid; gap:clamp(14px,2.45vh,28px); text-align:left; }
   display:inline-block; margin:0 0 18px; padding:7px 16px; border:1px solid #ff963f88; border-radius:30px;
   color:var(--gold); background:#ff882014; font-size:clamp(14px,1.15vw,17px); letter-spacing:.1em;
 }
+h1 .notice { margin:clamp(10px,2vh,20px) 0 0; text-indent:0; line-height:1.5; vertical-align:top; }
